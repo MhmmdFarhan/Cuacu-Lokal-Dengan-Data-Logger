@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "author": "Muhammad Farhan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -191.7, "left": 23.4, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 319.94,
+      "left": 0.23,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "wokwi-microsd-card", "id": "sd1", "top": 125.03, "left": -211.13, "attrs": {} },
+    { "type": "wokwi-ds1307", "id": "rtc1", "top": 71.4, "left": 249.7, "attrs": {} },
+    { "type": "board-bmp180", "id": "bmp1", "top": 43.84, "left": -201.34, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "h-28.8", "h-4.99" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "h38.4", "h-4.84" ] ],
+    [ "esp:15", "dht1:SDA", "green", [ "h4.84", "v-240", "h-57.7" ] ],
+    [ "bmp1:VCC", "esp:3V3", "red", [ "v-19.2", "h139.01" ] ],
+    [ "esp:GND.1", "bmp1:GND", "black", [ "h-4.61", "v-38.4", "h-124.8", "v-57.79" ] ],
+    [ "esp:21", "bmp1:SDA", "green", [ "h14.44", "v-76.8", "h-115.2", "v76.61" ] ],
+    [ "esp:22", "bmp1:SCL", "green", [ "h24.04", "v-57.6", "h-134.4", "v0", "h0", "v76.8" ] ],
+    [
+      "rtc1:5V",
+      "esp:5V",
+      "red",
+      [ "h-57.6", "v-0.4", "h-19.2", "v0", "h-67.2", "v115.2", "h-115.2" ]
+    ],
+    [ "esp:GND.2", "rtc1:GND", "black", [ "h148.84", "v57.6" ] ],
+    [ "rtc1:SDA", "esp:21", "yellow", [ "h-134.4", "v-29.1" ] ],
+    [ "rtc1:SCL", "esp:22", "magenta", [ "h-124.8", "v-67.4", "h-19.2" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v-9.6", "h-67.05", "v-288" ] ],
+    [ "oled1:GND", "esp:GND.1", "black", [ "v-105.6", "h-38.4", "v-67.2" ] ],
+    [ "oled1:SDA", "esp:21", "green", [ "v-105.6", "h76.87", "v-144" ] ],
+    [ "oled1:SCL", "esp:22", "green", [ "v-96", "h96.3", "v-67.2", "h0", "v-115.2" ] ],
+    [ "esp:5", "sd1:CS", "green", [ "h24.04", "v124.8", "h-134.4", "v-48" ] ],
+    [ "esp:18", "sd1:SCK", "green", [ "h62.44", "v144", "h-153.6", "v0", "h-38.4", "v-86.4" ] ],
+    [ "sd1:VCC", "esp:3V3", "red", [ "h86.4", "v0.14", "h9.6", "v-144" ] ],
+    [ "sd1:GND", "esp:GND.1", "black", [ "h0" ] ],
+    [ "sd1:DI", "esp:23", "green", [ "h86.4", "v-201.69", "h182.4", "v57.6" ] ],
+    [
+      "esp:19",
+      "sd1:DO",
+      "green",
+      [ "h14.44", "v-9.6", "h57.6", "v172.8", "h-230.4", "v-115.2" ]
+    ]
+  ],
+  "dependencies": {}
+}
